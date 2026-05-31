@@ -1,0 +1,81 @@
+rules:
+  - id: sql-injection
+    name: SQL Injection Risk
+    description: "Potential SQL injection: string formatting used in SQL query"
+    severity: critical
+    category: security
+    type: regex
+    pattern: 'format!\(.*SELECT.*\)|format!\(.*INSERT.*\)|format!\(.*UPDATE.*\)|format!\(.*DELETE.*\)'
+
+  - id: unwrap-panic
+    name: Unwrap Panic Risk
+    description: "Calling .unwrap() may cause a panic in production code"
+    severity: warning
+    category: style
+    type: regex
+    pattern: '\.unwrap\(\)'
+
+  - id: expect-panic
+    name: Expect Panic Risk
+    description: "Calling .expect() may cause a panic; consider proper error handling"
+    severity: info
+    category: style
+    type: regex
+    pattern: '\.expect\('
+
+  - id: todo-macro
+    name: TODO Left In Code
+    description: "TODO or FIXME comment found; ensure it's tracked"
+    severity: info
+    category: style
+    type: regex
+    pattern: '(TODO|FIXME|HACK|XXX):'
+
+  - id: hardcoded-secret
+    name: Hardcoded Secret
+    description: "Possible hardcoded secret or API key detected"
+    severity: critical
+    category: security
+    type: regex
+    pattern: '(?i)(password|secret|api_key|apikey|token)\s*[:=]\s*["\x27][^"\x27]{8,}'
+
+  - id: unsafe-block
+    name: Unsafe Block Usage
+    description: "Unsafe block detected; ensure memory safety is guaranteed"
+    severity: warning
+    category: security
+    type: regex
+    pattern: 'unsafe\s*\{'
+
+  - id: panic-usage
+    name: Panic Usage
+    description: "panic!() macro used; consider returning a Result instead"
+    severity: warning
+    category: style
+    type: regex
+    pattern: 'panic!\('
+
+  - id: clone-on-large-type
+    name: Clone On Large Type
+    description: "Calling .clone() on a potentially large type; consider using references"
+    severity: info
+    category: performance
+    type: regex
+    pattern: '\.clone\(\)'
+
+  - id: print-debug
+    name: Debug Print Statement
+    description: "Debug print statement left in code (println!/print!)"
+    severity: info
+    category: style
+    type: regex
+    pattern: '(println!|print!|eprintln!|dbg!\()'
+
+  - id: rust-function-with-unwrap
+    name: Rust Function With Unwrap
+    description: "Function body contains unwrap without error handling"
+    severity: warning
+    category: logic_error
+    type: ast
+    language: rust
+    query: '(function_item body: (block (expression_statement (call_expression function: (field_expression field: (field_identifier) @_field) (#eq? @_field "unwrap")))))'
